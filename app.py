@@ -286,7 +286,9 @@ def get_debug_info(df: pd.DataFrame) -> dict:
         null_count = col_data.isna().sum()
         null_percentage = (null_count / len(df)) * 100 if len(df) > 0 else 0
         
-        sample_values = col_data.dropna().unique()[:5].tolist()
+        sample_values_raw = col_data.dropna().unique()[:5]
+        sample_values_str = [str(v) for v in sample_values_raw]
+        sample_values_display = ", ".join(sample_values_str)
         
         info["columns"].append({
             "name": col,
@@ -296,7 +298,7 @@ def get_debug_info(df: pd.DataFrame) -> dict:
             "null_percentage": null_percentage,
             "unique_count": col_data.nunique(),
             "memory_usage": memory_usage,
-            "sample_values": sample_values
+            "sample_values": sample_values_display
         })
     
     return info
